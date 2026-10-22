@@ -3,23 +3,16 @@ package color;
 use std::math;
 use std::num::{ToFloat, TryToInt};
 
-#[derive(PartialEq, Eq, Debug)]
+#[derive(PartialEq, Eq, Debug, ToString)]
 pub enum Error {
+    #[to_string("nonfinite color component: {0}")]
     NonFinite(string),
+    #[to_string("color component out of range: {0}")]
     OutOfRange(string),
+    #[to_string("invalid color: {0}")]
     InvalidSyntax(string),
+    #[to_string("invalid gradient: {0}")]
     InvalidGradient(string),
-}
-
-impl ToString for Error {
-    fn to_string(self: Error) -> string {
-        match self {
-            NonFinite(name) => "nonfinite color component: " + name,
-            OutOfRange(name) => "color component out of range: " + name,
-            InvalidSyntax(message) => "invalid color: " + message,
-            InvalidGradient(message) => "invalid gradient: " + message,
-        }
-    }
 }
 
 #[derive(PartialEq, Eq, Debug)]

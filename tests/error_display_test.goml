@@ -1,0 +1,20 @@
+package tests;
+
+use ecosystem::color::{Error};
+use std::testing;
+
+#[test]
+fn error_display_preserves_public_messages() -> () {
+    for (error, expected) in[
+        (Error::NonFinite(""), "nonfinite color component: "),
+        (Error::NonFinite("范围 {0}\n雪"), "nonfinite color component: 范围 {0}\n雪"),
+        (Error::OutOfRange(""), "color component out of range: "),
+        (Error::OutOfRange("范围 {0}\n雪"), "color component out of range: 范围 {0}\n雪"),
+        (Error::InvalidSyntax(""), "invalid color: "),
+        (Error::InvalidSyntax("范围 {0}\n雪"), "invalid color: 范围 {0}\n雪"),
+        (Error::InvalidGradient(""), "invalid gradient: "),
+        (Error::InvalidGradient("范围 {0}\n雪"), "invalid gradient: 范围 {0}\n雪"),
+    ] {
+        testing::assert_eq(error.to_string(), expected);
+    }
+}
